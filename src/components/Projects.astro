@@ -1,0 +1,90 @@
+---
+import ButtonLink from "./ui/ButtonLink.astro";
+import Tag from "./ui/Tag.astro";
+
+type Project = {
+  title: string;
+  subtitle: string;
+  description: string;
+  tech: string[];
+  codeUrl: string;
+  demoUrl: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "San Valentín Interactivo",
+    subtitle: "Landing temática con micro-interacciones",
+    description:
+      "Reto: crear una experiencia emotiva y fluida con animaciones ligeras, componentes reutilizables y una UI clara que se lea en segundos.",
+    tech: ["Astro", "Tailwind", "JS", "Intersection Observer"],
+    codeUrl: "https://github.com/tuusuario/san-valentin-interactivo",
+    demoUrl: "https://tu-demo.com/san-valentin",
+  },
+  {
+    title: "Dashboard de Productos",
+    subtitle: "UI limpia para gestión rápida",
+    description:
+      "Reto: jerarquía visual fuerte, estados de interfaz consistentes y rendimiento al renderizar listas con filtros y búsqueda.",
+    tech: ["HTML", "CSS", "JS", "Accesibilidad"],
+    codeUrl: "https://github.com/tuusuario/dashboard-productos",
+    demoUrl: "https://tu-demo.com/dashboard",
+  },
+];
+---
+
+<section id="proyectos" class="py-14 sm:py-20" data-reveal>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+        Proyectos
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-white/65">
+        Selección breve: foco en claridad visual, interacción suave y rendimiento.
+      </p>
+    </div>
+    <a class="text-sm text-white/65 hover:text-white transition" href="#contacto">
+      ¿Quieres ver más? Hablemos →
+    </a>
+  </div>
+
+  <div class="mt-8 grid gap-5 md:grid-cols-2">
+    {projects.map((p) => (
+      <article class="group relative overflow-hidden rounded-2xl bg-white/6 ring-1 ring-white/10 shadow-soft transition hover:bg-white/7">
+        <div class="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
+          <div class="absolute -top-24 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-white/10 blur-3xl"></div>
+        </div>
+
+        <div class="relative p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-semibold text-white">{p.title}</h3>
+              <p class="mt-1 text-sm text-white/65">{p.subtitle}</p>
+            </div>
+            <span class="rounded-xl bg-white/8 px-2.5 py-1 text-[11px] font-medium text-white/70 ring-1 ring-white/10">
+              Destacado
+            </span>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-white/70">
+            {p.description}
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {p.tech.map((t) => <Tag label={t} />)}
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href={p.codeUrl} variant="ghost" target="_blank" rel="noreferrer">
+              Código
+            </ButtonLink>
+            <ButtonLink href={p.demoUrl} variant="secondary" target="_blank" rel="noreferrer">
+              Demo
+            </ButtonLink>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+

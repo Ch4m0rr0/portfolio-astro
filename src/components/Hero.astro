@@ -1,0 +1,72 @@
+---
+import ButtonLink from "./ui/ButtonLink.astro";
+import HtmlIcon from "./icons/HtmlIcon.astro";
+import AstroIcon from "./icons/AstroIcon.astro";
+import TailwindIcon from "./icons/TailwindIcon.astro";
+import JavaScriptIcon from "./icons/JavaScriptIcon.astro";
+import CssIcon from "./icons/CssIcon.astro";
+import AngularIcon from "./icons/AngularIcon.astro";
+
+type Props = {
+  nombre?: string;
+  rol?: string;
+};
+
+const { nombre = "Adán Alejandro Chamorro Cruz", rol = "Desarrollador Front End" } = Astro.props;
+---
+
+<section class="relative py-14 sm:py-20" data-reveal>
+
+  <div class="max-w-3xl">
+    <p class="text-xs font-medium tracking-[0.18em] text-white/60">
+      BIENVENIDO A MI PORTAFOLIO, SOY:
+    </p>
+    <h1 class="mt-3 text-balance text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      {nombre}
+      <span class="block text-white/70">{rol}</span>
+    </h1>
+
+    <p class="mt-5 max-w-2xl text-pretty text-base text-white/70 sm:text-lg">
+      Construyo interfaces rápidas, claras y elegantes, enfocadas en producto y en una experiencia de usuario impecable.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <ButtonLink href="#proyectos" variant="primary">Ver Proyectos</ButtonLink>
+      <ButtonLink href="/cv.pdf" variant="secondary" target="_blank" rel="noreferrer">
+        Descargar CV
+      </ButtonLink>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-white/55">
+      <span class="inline-flex items-center gap-1 cursor-default transition-colors hover:text-[#FF5D01]">
+        <AstroIcon class="h-4 w-4" />
+        <span>Astro</span>
+      </span>
+      <span class="text-white/25">|</span>
+      <span class="inline-flex items-center gap-1 cursor-default transition-colors hover:text-[#38BDF8]">
+        <TailwindIcon class="h-4 w-4" />
+        <span>Tailwind</span>
+      </span>
+      <span class="text-white/25">|</span>
+      <span class="inline-flex items-center gap-1 cursor-default transition-colors hover:text-[#F7DF1E]">
+        <JavaScriptIcon class="h-4 w-4" />
+        <span>JavaScript</span>
+      </span>
+      <span class="text-white/25">|</span>
+      <span class="inline-flex items-center gap-1 cursor-default transition-colors hover:text-[#DD0031]">
+        <AngularIcon class="h-4 w-4" />
+        <span>Angular</span>
+      </span>
+      <span class="text-white/25">|</span>
+      <span class="inline-flex items-center gap-1 cursor-default transition-colors hover:text-[#E34F26]">
+        <HtmlIcon class="h-4 w-4" />
+        <span>HTML</span>
+      </span>
+      <span class="text-white/25">|</span>
+      <span class="inline-flex items-center gap-1 cursor-default transition-colors hover:text-[#2965F1]">
+        <CssIcon class="h-4 w-4" />
+        <span>CSS</span>
+    </div>
+  </div>
+</section>
+

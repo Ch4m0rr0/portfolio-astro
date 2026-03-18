@@ -1,0 +1,70 @@
+---
+import HtmlIcon from "./icons/HtmlIcon.astro";
+import AstroIcon from "./icons/AstroIcon.astro";
+import TailwindIcon from "./icons/TailwindIcon.astro";
+import JavaScriptIcon from "./icons/JavaScriptIcon.astro";
+import CssIcon from "./icons/CssIcon.astro";
+
+type SkillGroup = { title: string; items: string[] };
+
+const groups: SkillGroup[] = [
+  {
+    title: "Desarrollo",
+    items: ["HTML", "CSS", "JavaScript", "Astro", "Tailwind CSS"],
+  },
+  {
+    title: "Diseño Visual",
+    items: ["UI/UX", "Diseño gráfico", "Edición fotográfica", "Composición", "Tipografía"],
+  },
+];
+---
+
+<section id="habilidades" class="py-14 sm:py-20" data-reveal>
+  <div class="flex items-end justify-between gap-6">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+        Habilidades
+      </h2>
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-5 md:grid-cols-2">
+    {groups.map((g) => (
+      <div class="rounded-2xl bg-white/6 p-6 ring-1 ring-white/10">
+        <h3 class="text-sm font-semibold tracking-wide text-white/85">
+          {g.title}
+        </h3>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {g.items.map((item) => (
+            <li
+              class:list={[
+                "inline-flex items-center gap-2 rounded-full bg-white/8 px-3 py-1.5 text-[12px] font-medium text-white/75 ring-1 ring-white/10 transition-colors",
+                item === "HTML"
+                  ? "hover:text-[#E34F26] hover:bg-[#E34F26]/15 hover:ring-[#E34F26]/30"
+                  : item === "CSS"
+                    ? "hover:text-[#2965F1] hover:bg-[#2965F1]/15 hover:ring-[#2965F1]/30"
+                    : item === "JavaScript"
+                      ? "hover:text-[#F7DF1E] hover:bg-[#F7DF1E]/12 hover:ring-[#F7DF1E]/25"
+                      : item === "Astro"
+                        ? "hover:text-[#FF5D01] hover:bg-[#FF5D01]/15 hover:ring-[#FF5D01]/30"
+                        : item === "Tailwind CSS"
+                          ? "hover:text-[#38BDF8] hover:bg-[#38BDF8]/14 hover:ring-[#38BDF8]/28"
+                          : item === "UI/UX"
+                            ? "hover:text-[#A78BFA] hover:bg-[#A78BFA]/14 hover:ring-[#A78BFA]/28"
+                            : "hover:text-white hover:bg-white/10",
+              ]}
+            >
+              {item === "HTML" && <HtmlIcon class="h-4 w-4" />}
+              {item === "CSS" && <CssIcon class="h-4 w-4" />}
+              {item === "JavaScript" && <JavaScriptIcon class="h-4 w-4" />}
+              {item === "Astro" && <AstroIcon class="h-4 w-4" />}
+              {item === "Tailwind CSS" && <TailwindIcon class="h-4 w-4" />}
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<BaseLayout
+  title="Portafolio | Desarrollador Front End"
+  description="Portafolio profesional de Adán Alejandro Chamorro Cruz"
+>
+  <Hero nombre="Adán Alejandro Chamorro Cruz" rol="Desarrollador Front End" />
+  <Projects />
+  <About />
+  <Skills />
+  <Contact
+    email="adan.chamorro.dev@gmail.com"
+    linkedinUrl="www.linkedin.com/in/alejandro-chamorro-front-end"
+    githubUrl="https://github.com/Ch4m0rr0"
+  />
+</BaseLayout>
+

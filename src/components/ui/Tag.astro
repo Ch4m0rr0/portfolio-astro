@@ -1,0 +1,47 @@
+---
+import HtmlIcon from "../icons/HtmlIcon.astro";
+import AstroIcon from "../icons/AstroIcon.astro";
+import TailwindIcon from "../icons/TailwindIcon.astro";
+import JavaScriptIcon from "../icons/JavaScriptIcon.astro";
+import CssIcon from "../icons/CssIcon.astro";
+import AngularIcon from "../icons/AngularIcon.astro";
+
+type Props = { label: string };
+const { label } = Astro.props;
+
+const hoverByLabel: Record<string, string> = {
+  HTML: "hover:text-[#E34F26]",
+  CSS: "hover:text-[#2965F1]",
+  JavaScript: "hover:text-[#F7DF1E]",
+  JS: "hover:text-[#F7DF1E]",
+  Astro: "hover:text-[#FF5D01]",
+  Tailwind: "hover:text-[#38BDF8]",
+  "Tailwind CSS": "hover:text-[#38BDF8]",
+  Angular: "hover:text-[#DD0031]",
+  "UI/UX": "hover:text-[#A78BFA]",
+  Accesibilidad: "hover:text-[#22C55E]",
+  "Intersection Observer": "hover:text-[#60A5FA]",
+};
+
+const hoverClass = hoverByLabel[label] ?? "hover:text-white";
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-1 rounded-full bg-white/8 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white/80 ring-1 ring-white/10 transition-colors",
+    hoverClass,
+  ]}
+>
+  {label === "HTML" && <HtmlIcon class="h-4 w-4" />}
+  {label === "CSS" && <CssIcon class="h-4 w-4" />}
+  {label === "Astro" && <AstroIcon class="h-4 w-4" />}
+  {label === "Angular" && <AngularIcon class="h-4 w-4" />}
+  {(label === "Tailwind" || label === "Tailwind CSS") && (
+    <TailwindIcon class="h-4 w-4" />
+  )}
+  {(label === "JavaScript" || label === "JS") && (
+    <JavaScriptIcon class="h-4 w-4" />
+  )}
+  <span>{label}</span>
+</span>
+

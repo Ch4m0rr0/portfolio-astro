@@ -1,0 +1,43 @@
+---
+import ButtonLink from "./ui/ButtonLink.astro";
+
+type Props = {
+  email?: string;
+  linkedinUrl?: string;
+  githubUrl?: string;
+};
+
+const {
+  email = "adan.chamorro.dev@gmail.com",
+  linkedinUrl = "https://www.linkedin.com/in/alejandro-chamorro-front-end/",
+  githubUrl = "https://github.com/Ch4m0rr0",
+} = Astro.props;
+---
+
+<section id="contacto" class="py-14 sm:py-20" data-reveal>
+  <div class="rounded-2xl bg-white/6 p-6 ring-1 ring-white/10 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          Contacto
+        </h2>
+      </div>
+      <p class="text-xs text-white/45">
+        Disponible para entrevistas y proyectos.
+      </p>
+    </div>
+
+    <div class="mt-7 flex flex-wrap gap-3">
+      <ButtonLink href={`mailto:${email}`} variant="primary">
+        Email
+      </ButtonLink>
+      <ButtonLink href={linkedinUrl} variant="secondary" target="_blank" rel="noreferrer">
+        LinkedIn
+      </ButtonLink>
+      <ButtonLink href={githubUrl} variant="ghost" target="_blank" rel="noreferrer">
+        GitHub
+      </ButtonLink>
+    </div>
+  </div>
+</section>
+

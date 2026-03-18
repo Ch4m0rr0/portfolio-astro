@@ -1,0 +1,27 @@
+---
+type Props = {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  target?: "_blank" | "_self";
+  rel?: string;
+};
+
+const { href, variant = "primary", target = "_self" } = Astro.props;
+const rel = Astro.props.rel ?? (target === "_blank" ? "noreferrer" : undefined);
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 active:translate-y-px";
+const variants: Record<string, string> = {
+  primary:
+    "bg-white text-ink-950 hover:bg-white/90 shadow-soft ring-1 ring-white/10",
+  secondary:
+    "bg-white/10 text-white hover:bg-white/14 ring-1 ring-white/15",
+  ghost:
+    "bg-transparent text-white/80 hover:text-white hover:bg-white/8 ring-1 ring-white/10",
+};
+---
+
+<a class={`${base} ${variants[variant]}`} href={href} target={target} rel={rel}>
+  <slot />
+</a>
+
